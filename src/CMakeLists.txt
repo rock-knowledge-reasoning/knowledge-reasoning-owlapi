@@ -235,7 +235,6 @@ rock_library(owlapi
         liburiparser
         redland
         raptor2
-        utilmm
         icu-i18n
         icu-io
         icu-uc
@@ -247,6 +246,10 @@ rock_library(owlapi
 )
 
 target_include_directories(owlapi PUBLIC ${Boost_INCLUDE_DIR})
+
+# Installation path of ontologies, as <sharedir>/ontologies/ in owlapi.pc
+# (sharedir=${prefix}/share); see OWLOntologyIO::getOntologyPath
+target_compile_definitions(owlapi PRIVATE OWLAPI_ONTOLOGIES_DIR="${CMAKE_INSTALL_PREFIX}/share/ontologies/")
 
 rock_executable(owlapi-ontology_reader
     SOURCES utils/OntologyReaderMain.cpp

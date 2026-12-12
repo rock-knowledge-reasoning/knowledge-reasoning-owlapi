@@ -138,7 +138,9 @@ public:
             const std::string& searchDir);
 
     /**
-     * Get all paths where ontologies are stored in the system
+     * Get all paths where ontologies are stored in the system: the download
+     * directory, the existing paths of OWLAPI_ONTOLOGIES_PATH and the
+     * default path (getOntologyPath), if it exists
      * \return All paths where ontologies are stored
      */
     static std::set<std::string> getOntologyPaths();

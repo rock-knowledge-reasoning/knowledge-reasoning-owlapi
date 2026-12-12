@@ -2,7 +2,6 @@
 
 #include <base-logging/Logging.hpp>
 #include <stdexcept>
-#include <utilmm/configfile/pkgconfig.hh>
 #include <boost/filesystem.hpp>
 #include <fstream>
 #include <iostream>

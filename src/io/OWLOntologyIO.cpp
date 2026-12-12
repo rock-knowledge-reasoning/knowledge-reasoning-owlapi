@@ -1,7 +1,6 @@
 #include "OWLOntologyIO.hpp"
 #include "RedlandWriter.hpp"
 #include "OWLOntologyReader.hpp"
-#include <utilmm/configfile/pkgconfig.hh>
 #include <algorithm>
 #include <fstream>
 #include <boost/filesystem.hpp>
@@ -318,20 +317,22 @@ std::set<std::string> OWLOntologyIO::getOntologyPaths()
             }
         }
     }
-    paths.insert(getOntologyPath());
+    // the default (installation) path, if it exists
+    std::string defaultPath = getOntologyPath();
+    if( boost::filesystem::exists(defaultPath) )
+    {
+        paths.insert(defaultPath);
+    } else {
+        LOG_WARN_S << "Default ontology path does not exist: " << defaultPath;
+    }
     return paths;
 }
 
 std::string OWLOntologyIO::getOntologyPath()
 {
-    try {
-        utilmm::pkgconfig pkg("owlapi");
-        return pkg.get("sharedir") + "/ontologies/";
-    } catch(...)
-    {
-        LOG_WARN_S << "could not find installation of: 'owlapi', thus could not infer installation path for ontologies";
-        throw std::runtime_error("owlapi::io::OWLOntologyReader: owlapi is not installed - failed to find ontologies directory");
-    }
+    // <sharedir>/ontologies/ of owlapi's pkg-config file, i.e. of the
+    // installation prefix: fixed at build time (src/CMakeLists.txt)
+    return OWLAPI_ONTOLOGIES_DIR;
 }
 
 std::string OWLOntologyIO::canonizeForOfflineUsage(const owlapi::model::IRI& iri)

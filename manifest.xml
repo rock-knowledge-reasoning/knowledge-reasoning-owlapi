@@ -15,7 +15,6 @@
   <depend package="uriparser" />
   <depend package="redland" />
   <depend package="raptor2" />
-  <depend package="utilmm" />
   <tag>stable</tag>
   <keywords>
       <keyword>reasoning</keyword>
