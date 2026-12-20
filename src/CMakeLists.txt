@@ -1,5 +1,7 @@
-find_package(Boost REQUIRED regex system filesystem program_options
-    serialization)
+find_package(Boost REQUIRED
+    COMPONENTS regex filesystem program_options serialization
+    OPTIONAL_COMPONENTS system
+)
 
 rock_library(owlapi
     SOURCES
@@ -239,10 +241,7 @@ rock_library(owlapi
         icu-io
         icu-uc
     DEPS
-        Boost::program_options
-        Boost::regex
-        Boost::system
-        Boost::filesystem
+        ${Boost_LIBRARIES}
 )
 
 target_include_directories(owlapi PUBLIC ${Boost_INCLUDE_DIR})
