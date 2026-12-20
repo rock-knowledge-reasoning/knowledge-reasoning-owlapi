@@ -8,7 +8,7 @@ project(owlapi
 set(ROCK_TEST_ENABLED ON)
 find_package(Rock)
 rock_init()
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 rock_standard_layout()
