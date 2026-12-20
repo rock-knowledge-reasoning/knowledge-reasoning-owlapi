@@ -191,7 +191,16 @@ BOOST_AUTO_TEST_CASE(get_paths)
     }
     setenv("OWLAPI_ONTOLOGIES_PATH",ontologyPath.c_str(),1);
     std::set<std::string> paths = owlapi::io::OWLOntologyIO::getOntologyPaths();
-    BOOST_REQUIRE(paths.size() == 2);
+
+    // Paths in OWLAPI_ONTOLOGIES_PATH that do not exist are skipped, as is
+    // the default path when owlapi is not installed
+    std::set<std::string> expected = { owlapi::io::OWLOntologyIO::getOntologiesDownloadDir() };
+    std::string defaultPath = owlapi::io::OWLOntologyIO::getOntologyPath();
+    if(boost::filesystem::exists(defaultPath))
+    {
+        expected.insert(defaultPath);
+    }
+    BOOST_REQUIRE_EQUAL_COLLECTIONS(paths.begin(), paths.end(), expected.begin(), expected.end());
 
     for(const std::string& path : test_paths)
     {

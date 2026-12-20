@@ -1953,7 +1953,7 @@ owlapi::model::IRISet KnowledgeBase::getRelatedDataProperties(const IRI& instanc
 {
     owlapi::model::IRISet dataProperties;
 
-    for(const DataValueMap::value_type v : mValueOfAxioms)
+    for(const DataValueMap::value_type& v : mValueOfAxioms)
     {
         if(v.first.first == instance)
         {

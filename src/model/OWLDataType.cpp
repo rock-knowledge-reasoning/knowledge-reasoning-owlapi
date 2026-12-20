@@ -46,9 +46,13 @@ OWLDataType OWLDataType::fromRange(const OWLDataRange::Ptr& range, const std::st
             if(datatypeRestriction)
             {
                 bool isCompliant = true;
-                for(const OWLFacetRestriction restriction : datatypeRestriction->getFacetRestrictions())
+                for(const OWLFacetRestriction& restriction : datatypeRestriction->getFacetRestrictions())
                 {
-                    restriction.isCompliant(value);
+                    if(!restriction.isCompliant(value))
+                    {
+                        isCompliant = false;
+                        break;
+                    }
                 }
 
                 if(isCompliant)

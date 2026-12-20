@@ -37,7 +37,7 @@ int rdfLogFunction(void* user_data,
 void rasqalLogFunction(void* user_data,
         raptor_log_message* message)
 {
-    std::string msg(raptor_log_message(message));
+    std::string msg = (message && message->text) ? message->text : "";
     LOG_WARN_S << msg;
 }
 
