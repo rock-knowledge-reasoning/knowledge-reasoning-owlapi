@@ -1309,7 +1309,8 @@ void OWLOntologyTell::dataOneOf(const IRI& id, const OWLDataOneOf::Ptr& dataOneO
 
 void OWLOntologyTell::dataTypeRestriction(const IRI& id, const OWLDataTypeRestriction::Ptr& restriction)
 {
-    reasoner::factpp::DataRange range = mpOntology->kb()->dataTypeRestriction(restriction);
+    // unused return value: reasoner::factpp::DataRange range =
+    mpOntology->kb()->dataTypeRestriction(restriction);
     mpOntology->mAnonymousDataRanges[id].push_back(restriction);
 }
 

@@ -436,8 +436,8 @@ void OWLOntologyReader::loadAxioms(OWLOntology::Ptr& ontology)
 
                 if(subject.toString().rfind("genid",0) == 0)
                 {
-                    anonymousObject = true;
-                    tell.anonymousClass(object);
+                    anonymousSubject = true;
+                    tell.anonymousClass(subject);
                     LOG_INFO_S << "owlapi::io::OWLOntologyReader::loadAxioms:"
                             << " equivalentClass: subject '" << subject << "'"
                             " is not a known class" <<
@@ -453,6 +453,10 @@ void OWLOntologyReader::loadAxioms(OWLOntology::Ptr& ontology)
                 {
                     IRIList klasses = {subject, object};
                     mAnonymousOntologyChanges[object].push_back(make_shared<changes::AddEquivalentClasses>(klasses));
+                } else if (anonymousSubject)
+                {
+                    IRIList klasses = {subject, object};
+                    mAnonymousOntologyChanges[subject].push_back(make_shared<changes::AddEquivalentClasses>(klasses));
                 } else {
                     tell.equalClasses({ subject, object});
                 }

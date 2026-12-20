@@ -456,7 +456,7 @@ Format OWLOntologyIO::guessFormat(const std::string& filename)
     if(pos != std::string::npos)
     {
         suffix = filename.substr(pos);
-        for(const std::pair<Format, std::string>& v : FormatSuffixes)
+        for(const std::pair<const Format, std::string>& v : FormatSuffixes)
         {
             if(v.second == suffix)
             {
@@ -490,7 +490,7 @@ void OWLOntologyIO::breakCycle(std::map<IRI, IRISet>& dependencies)
 
 IRIList OWLOntologyIO::findCycle(const std::map<IRI, IRISet>& dependencies)
 {
-    for(const std::pair<IRI, IRISet>& p : dependencies)
+    for(const std::map<IRI, IRISet>::value_type& p : dependencies)
     {
         IRISet dependants;
         findDependants(p.first, dependencies, dependants);
@@ -510,7 +510,7 @@ IRIList OWLOntologyIO::findCycle(const std::map<IRI, IRISet>& dependencies)
 IRIList OWLOntologyIO::findDirectDependants(const IRI& ontology, const std::map<IRI, IRISet>& dependencies)
 {
     IRIList dependants;
-    for(const std::pair<IRI, IRISet>& p : dependencies)
+    for(const std::map<IRI, IRISet>::value_type& p : dependencies)
     {
         if( p.second.find(ontology) != p.second.end())
         {
